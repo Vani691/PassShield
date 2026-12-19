@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassShield — Password Strength Analyzer & Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Cyber Security Capstone Project</div>
+      <h1>PassShield</h1>
+      <p class="subtitle">Real-time password entropy analyzer, pattern detector & cryptographic generator</p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Analyze Password</h2>
+        <div class="input-group">
+          <input type="password" id="passwordInput" placeholder="Enter a password to evaluate..." autocomplete="off" />
+          <button id="toggleVisibility" class="btn-secondary" type="button">Show</button>
+        </div>
+
+        <div class="meter-wrapper">
+          <div class="meter-bar">
+            <div id="meterFill" class="meter-fill"></div>
+          </div>
+          <div class="meter-meta">
+            <span id="strengthLabel">Waiting for input</span>
+            <span id="scoreText">0 / 100</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <span class="stat-label">Entropy</span>
+            <span id="entropyValue" class="stat-value">0 bits</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Est. Crack Time</span>
+            <span id="crackTimeValue" class="stat-value">Instant</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Length</span>
+            <span id="lengthValue" class="stat-value">0 chars</span>
+          </div>
+        </div>
+
+        <h3>Security Checklist</h3>
+        <ul class="checklist" id="checklist">
+          <li data-check="length_12">At least 12 characters</li>
+          <li data-check="uppercase">Contains uppercase letter (A–Z)</li>
+          <li data-check="lowercase">Contains lowercase letter (a–z)</li>
+          <li data-check="digits">Contains number (0–9)</li>
+          <li data-check="symbols">Contains special symbol (!@#$...)</li>
+          <li data-check="no_common">No common words or sequences</li>
+          <li data-check="no_repeats">No repeated character triples</li>
+        </ul>
+
+        <h3>Recommendations</h3>
+        <ul class="suggestions" id="suggestions">
+          <li>Start typing a password above or generate one using the secure generator.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Secure Password Generator</h2>
+        <p class="helper">Uses Python's CSPRNG (<code>secrets</code> module) to create unpredictable passwords locally.</p>
+
+        <div class="control-row">
+          <label for="genLength">Length: <strong id="genLengthLabel">16</strong></label>
+          <input type="range" id="genLength" min="12" max="32" value="16" />
+        </div>
+
+        <div class="control-row checkbox-row">
+          <input type="checkbox" id="genSymbols" checked />
+          <label for="genSymbols">Include special symbols</label>
+        </div>
+
+        <div class="generated-box">
+          <code id="generatedOutput">Click Generate to create a strong password</code>
+        </div>
+
+        <div class="btn-row">
+          <button id="generateBtn" class="btn-primary" type="button">Generate Password</button>
+          <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
+          <button id="useBtn" class="btn-secondary" type="button">Analyze It</button>
+        </div>
+
+        <div class="privacy-note">
+          <strong>Privacy First:</strong> All checks run locally on your machine via Flask. No passwords are stored, logged, or transmitted to any external server.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built by Shravani Mane (Vani) &bull; Lenovo LEAP AICTE Cybersecurity & Ethical Hacking Internship</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
